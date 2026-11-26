@@ -4,12 +4,8 @@
   "description": "SuperNotes - Lightweight whiteboard & diagram app with SQLite storage",
   "private": true,
   "scripts": {
-    "dev": "node run-dev.js",
     "start": "node backend/server.js",
-    "build": "npm --prefix frontend run build",
-    "backend": "node backend/server.js",
-    "frontend": "npm --prefix frontend run dev",
-    "test": "node -e \"const db = require('./backend/db'); console.log('SQLite DB tests OK, files count:', db.listFiles().length);\""
+    "stop": "powershell -NoProfile -Command \"Get-NetTCPConnection -LocalPort 5050 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }\""
   },
   "keywords": [
     "notes",
